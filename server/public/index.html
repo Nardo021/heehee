@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>HeeHee 远程播放控制台</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>HeeHee 远程播放</h1>
+    <p class="sub">打开本页会自动连当前站点、并每 2 秒用 HTTP 同步列表。若与控制台不同机访问，请改「服务器地址」后点「连接」；与客户端、控制端 <code>HEEHEE_TOKEN</code> 相同时再填「连接密钥」。</p>
+  </header>
+  <section class="row">
+    <label>服务器地址 <input id="serverUrl" type="text" placeholder="http://本机IP:3840" /></label>
+    <label>连接密钥 <input id="token" type="password" placeholder="与 HEEHEE_TOKEN / 客户端一致" /></label>
+    <button type="button" id="connectBtn">连接</button>
+    <span id="connState" class="badge">未连接</span>
+  </section>
+  <section>
+    <h2>已注册客户端</h2>
+    <div id="clientList" class="cards"></div>
+  </section>
+  <section class="control" id="controlPanel" hidden>
+    <h2>控制：<span id="activeName"></span></h2>
+    <div class="row">
+      <button type="button" id="btnPlay">播放内置 MP3</button>
+      <button type="button" id="btnStop">停止</button>
+      <button type="button" id="btnRefreshDevices">刷新输出设备</button>
+    </div>
+    <div class="row">
+      <label>音量 0–100 <input type="range" id="vol" min="0" max="100" value="100" /></label>
+      <label class="ck"><input type="checkbox" id="mute" /> 静音</label>
+    </div>
+    <div class="row">
+      <label>输出设备
+        <select id="devices"></select>
+      </label>
+    </div>
+    <p class="hint">客户端需已安装 <code>mpv</code> 并在 PATH 中，或与客户端可执行文件同目录放置 <code>mpv.exe</code>。</p>
+  </section>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

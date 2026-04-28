@@ -1,0 +1,26 @@
+{
+  "name": "heehee-client",
+  "version": "1.0.0",
+  "private": true,
+  "main": "src/index.js",
+  "bin": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js --no-bootstrap",
+    "build:win": "pkg . -t node18-win-x64 -o ../dist/heehee.exe",
+    "postinstall": "node -e \"if(process.platform!=='win32')process.exit(0)\""
+  },
+  "pkg": {
+    "assets": "assets/**/*",
+    "scripts": "src/**/*.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "socket.io-client": "^4.8.1"
+  },
+  "optionalDependencies": {
+    "node-windows": "^1.0.0-beta.8"
+  },
+  "devDependencies": {
+    "pkg": "^5.8.1"
+  }
+}

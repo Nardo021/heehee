@@ -1,0 +1,14 @@
+{
+  "name": "heehee",
+  "private": true,
+  "workspaces": [
+    "server",
+    "client"
+  ],
+  "scripts": {
+    "install:all": "npm install -w server -w client",
+    "server": "npm run start -w server",
+    "client": "npm run start -w client",
+    "build:client:win": "npm run build:win -w client"
+  }
+}

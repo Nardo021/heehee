@@ -1,0 +1,79 @@
+:root {
+  --bg: #0f1419;
+  --card: #1a2332;
+  --text: #e6edf3;
+  --muted: #8b9cad;
+  --accent: #3b82f6;
+  --ok: #22c55e;
+  --bad: #ef4444;
+}
+* { box-sizing: border-box; }
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "PingFang SC", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  margin: 0;
+  padding: 1.5rem;
+  line-height: 1.5;
+  max-width: 960px;
+  margin-left: auto;
+  margin-right: auto;
+}
+header h1 { margin: 0 0 0.25rem; font-size: 1.5rem; }
+.sub { color: var(--muted); font-size: 0.9rem; margin: 0 0 1rem; }
+h2 { font-size: 1.1rem; margin: 1.25rem 0 0.5rem; }
+section { margin-bottom: 1.25rem; }
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1rem;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+label { display: flex; flex-direction: column; gap: 0.25rem; font-size: 0.85rem; color: var(--muted); }
+input[type="text"], input[type="password"], select {
+  min-width: 200px;
+  padding: 0.45rem 0.6rem;
+  border: 1px solid #2d3a4d;
+  border-radius: 6px;
+  background: #0d1117;
+  color: var(--text);
+}
+input[type="range"] { width: 200px; }
+button {
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+button:hover { filter: brightness(1.05); }
+button:disabled { opacity: 0.5; cursor: not-allowed; }
+.badge {
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+  font-size: 0.8rem;
+  background: #2d3a4d;
+  color: var(--muted);
+}
+.badge.ok { background: #14532d; color: #bbf7d0; }
+.badge.bad { background: #450a0a; color: #fecaca; }
+.cards { display: flex; flex-direction: column; gap: 0.5rem; }
+.card {
+  background: var(--card);
+  border: 1px solid #2d3a4d;
+  border-radius: 8px;
+  padding: 0.75rem 1rem;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.card:hover { border-color: var(--accent); }
+.card.active { border-color: var(--ok); box-shadow: 0 0 0 1px var(--ok); }
+.card small { color: var(--muted); }
+.ck { flex-direction: row; align-items: center; gap: 0.4rem; }
+.hint { color: var(--muted); font-size: 0.85rem; }
+code { background: #0d1117; padding: 0.1rem 0.35rem; border-radius: 4px; }
